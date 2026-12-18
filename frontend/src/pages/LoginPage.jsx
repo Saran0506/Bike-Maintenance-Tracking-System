@@ -58,6 +58,35 @@ export default function LoginPage() {
           <p className="mt-3 mb-0 small text-center">
             New customer? <Link to="/register">Create an account</Link>
           </p>
+
+          {import.meta.env.DEV && (
+            <div className="mt-4 pt-3 border-top">
+              <div className="small text-muted mb-2 text-center">Demo Quick-Fill Accounts</div>
+              <div className="d-flex gap-2 justify-content-center flex-wrap">
+                <button
+                  type="button"
+                  className="btn btn-outline-secondary btn-sm"
+                  onClick={() => { setEmail('customer@bikemaintenance.local'); setPassword('Customer@123'); }}
+                >
+                  Customer
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-outline-secondary btn-sm"
+                  onClick={() => { setEmail('mechanic@bikemaintenance.local'); setPassword('Mechanic@123'); }}
+                >
+                  Mechanic
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-outline-secondary btn-sm"
+                  onClick={() => { setEmail('admin@bikemaintenance.local'); setPassword('Admin@123'); }}
+                >
+                  Admin
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

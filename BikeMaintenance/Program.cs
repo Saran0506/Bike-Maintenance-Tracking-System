@@ -106,7 +106,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-else
+else if (!app.Environment.IsEnvironment("Testing"))
 {
     app.UseHttpsRedirection();
 }
@@ -119,3 +119,5 @@ app.MapControllers();
 await DbInitializer.SeedAsync(app.Services);
 
 app.Run();
+
+public partial class Program { }
